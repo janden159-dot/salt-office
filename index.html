@@ -588,6 +588,43 @@
   .sr-mrow{display:flex;gap:8px;margin-top:4px}
   .sr-mrow .sr-btn{font-size:12.6px}
   .sr-card > .sr-btn{margin-top:10px}
+
+  /* ── 새 방: 🗓️ 기념일 · 📍 위시리스트 · 🎟️ 쿠폰함 ── */
+  .anniv-badge{
+    flex:0 0 52px;display:grid;place-items:center;padding:9px 4px;border-radius:14px;
+    background:#fdf1df;border:1px solid #f0dfc2;color:#8a5f3c;
+    font-size:12.5px;font-weight:900;letter-spacing:-.3px;line-height:1.2;text-align:center;
+  }
+  .frow.soon{border-color:#f0d9b6;background:linear-gradient(170deg,#fffaf2,#fdf2e0)}
+  .frow.soon .anniv-badge{background:#fff0d6;border-color:#f0d5aa}
+  .frow.today{border-color:#eccfa6;background:linear-gradient(170deg,#fff8ea,#fdeed6);box-shadow:0 6px 16px rgba(180,135,85,.14)}
+  .frow.today .anniv-badge{background:linear-gradient(160deg,#bd8d61,#9d6c45);border-color:transparent;color:#fff}
+  .frow.past{opacity:.62}
+
+  .ticket{
+    display:flex;gap:12px;align-items:center;padding:12px 13px;border-radius:16px;margin-bottom:9px;
+    background:linear-gradient(160deg,#fff8ee,#fdeed9);border:1px solid #f0dfc4;box-shadow:0 4px 12px rgba(138,100,64,.06);
+  }
+  .ticket .tk-emo{
+    flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;
+    background:#fffaf1;border:1px dashed #e6cfa9;
+  }
+  .ticket .tk-main{flex:1;min-width:0}
+  .ticket .tk-name{font-size:13.6px;font-weight:800;letter-spacing:-.2px;line-height:1.35;word-break:keep-all}
+  .ticket .tk-sub{font-size:11.5px;color:var(--ink2);margin-top:2px;line-height:1.45;word-break:break-word}
+  .ticket .tk-acts{display:flex;flex-direction:column;gap:5px;flex:0 0 auto;align-items:stretch}
+  .ticket.used{opacity:.7;background:#fbf7f0;border-style:dashed;box-shadow:none}
+  .btn-mini{
+    font:inherit;font-size:11.5px;font-weight:800;color:#8a5f3c;background:#fdf1df;border:1px solid #eddbc0;
+    border-radius:11px;padding:7px 9px;cursor:pointer;white-space:nowrap;line-height:1.2;
+  }
+  .btn-mini:active{transform:scale(.95)}
+  .btn-mini.solid{color:#fff;background:linear-gradient(160deg,#bd8d61,#9d6c45);border-color:transparent;box-shadow:0 5px 12px rgba(150,105,63,.22)}
+  .addbox .segbtn{flex:0 0 auto}
+  .btn-row[hidden],.next-card[hidden]{display:none}
+  body.theme-basic .ticket{background:#fff;border-color:#e7e7e3;box-shadow:none}
+  body.theme-basic .ticket .tk-emo{background:#fafafa}
+  body.theme-basic .anniv-badge{background:#f4f4f1;border-color:#e3e3df}
 </style>
 </head>
 <body>
@@ -623,6 +660,9 @@
     <button class="tab" role="tab" aria-selected="false" data-screen="screen-food">🍽️ 음식</button>
     <button class="tab" role="tab" aria-selected="false" data-screen="screen-webtoon">📚 웹툰</button>
     <button class="tab" role="tab" aria-selected="false" data-screen="screen-date">🎡 놀거리</button>
+    <button class="tab" role="tab" aria-selected="false" data-screen="screen-anniv">🗓️ 기념일</button>
+    <button class="tab" role="tab" aria-selected="false" data-screen="screen-wish">📍 위시</button>
+    <button class="tab" role="tab" aria-selected="false" data-screen="screen-coupon">🎟️ 쿠폰</button>
   </nav>
   </div>
 
@@ -668,6 +708,9 @@
         <button type="button" data-screen="screen-food"><span class="q-emo">🍽️</span><span class="q-tx">음식 방<br>메뉴 추첨</span></button>
         <button type="button" data-screen="screen-webtoon"><span class="q-emo">📚</span><span class="q-tx">웹툰 방<br>취향 추천</span></button>
         <button type="button" data-screen="screen-date"><span class="q-emo">🎡</span><span class="q-tx">놀거리 방<br>데이트 뽑기</span></button>
+        <button type="button" data-screen="screen-anniv"><span class="q-emo">🗓️</span><span class="q-tx">기념일 방<br>디데이 세기</span></button>
+        <button type="button" data-screen="screen-wish"><span class="q-emo">📍</span><span class="q-tx">위시리스트<br>가고 싶은 곳</span></button>
+        <button type="button" data-screen="screen-coupon"><span class="q-emo">🎟️</span><span class="q-tx">쿠폰함<br>소원권 뽑기</span></button>
       </div>
     </section>
 
@@ -837,6 +880,113 @@
       <p class="foot-note">목록과 후기는 이 기기에만 저장돼요.</p>
     </section>
 
+    <!-- ═══ 🗓️ 기념일·디데이 방 ═══ -->
+    <section class="screen" id="screen-anniv" role="tabpanel" aria-label="기념일 방">
+      <div class="room-hero">
+        <span class="rh-badge">🧂 소금이의 기념일 방</span>
+        <h2>우리에게 중요한 날</h2>
+        <p>이름과 날짜만 넣어 두면 오늘부터 며칠 남았는지 소금이가 계속 세어 둘게요.</p>
+        <span class="rh-emo" aria-hidden="true">🗓️</span>
+      </div>
+
+      <div class="next-card" id="annivTop">
+        <span class="big">🗓️</span>
+        <div>
+          <div class="lbl">가장 가까운 날</div>
+          <div class="nm" id="annivTopName">아직 없어요</div>
+        </div>
+        <span class="dday" id="annivTopDday">—</span>
+      </div>
+
+      <div class="chips" id="annivChips"></div>
+      <div class="rowlist" id="annivList"></div>
+
+      <div class="sec-h"><span>➕ 기념일 추가</span><span class="cnt">매년 반복도 여기서</span></div>
+      <form class="addbox" id="annivAddForm" autocomplete="off">
+        <input id="annivAddName" maxlength="24" placeholder="예: 크리스마스" aria-label="기념일 이름">
+        <div class="ab-bot">
+          <input id="annivAddDate" type="date" aria-label="기념일 날짜">
+          <button class="ab-add" type="submit">추가</button>
+        </div>
+        <div class="ab-bot">
+          <button class="segbtn on" id="annivYearlyBtn" type="button" aria-pressed="true">🔁 매년 반복</button>
+          <input id="annivAddMemo" maxlength="60" placeholder="챙길 메모 (선택)" aria-label="챙길 메모">
+        </div>
+      </form>
+      <p class="foot-note" id="annivNote"></p>
+    </section>
+
+    <!-- ═══ 📍 가볼 곳 위시리스트 ═══ -->
+    <section class="screen" id="screen-wish" role="tabpanel" aria-label="가볼 곳 위시리스트">
+      <div class="room-hero">
+        <span class="rh-badge">🧂 소금이의 위시리스트</span>
+        <h2>같이 가보고 싶은 곳</h2>
+        <p>맛집·카페·여행지를 모아 두고, 다녀온 곳엔 한줄평을 남겨요.</p>
+        <span class="rh-emo" aria-hidden="true">📍</span>
+      </div>
+
+      <div class="chips" id="wishChips"></div>
+      <div class="seg" id="wishCats" role="group" aria-label="위시 카테고리"></div>
+      <div class="seg" id="wishViews" role="group" aria-label="위시 보기"></div>
+      <div class="rowlist" id="wishList"></div>
+
+      <div class="sec-h"><span>➕ 갈 곳 추가</span><span class="cnt">지역은 자유롭게</span></div>
+      <form class="addbox" id="wishAddForm" autocomplete="off">
+        <input id="wishAddTitle" maxlength="30" placeholder="예: 성수동 카페 (이름 몰라도 돼요)" aria-label="갈 곳 이름">
+        <div class="ab-bot">
+          <select id="wishAddCat" aria-label="갈 곳 카테고리"></select>
+          <input id="wishAddRegion" maxlength="12" placeholder="지역 (선택)" aria-label="지역">
+        </div>
+        <div class="ab-bot">
+          <input id="wishAddMemo" maxlength="60" placeholder="메모 (선택)" aria-label="메모">
+          <button class="ab-add" type="submit">추가</button>
+        </div>
+      </form>
+      <p class="foot-note" id="wishNote"></p>
+    </section>
+
+    <!-- ═══ 🎟️ 소원권·미션 쿠폰함 ═══ -->
+    <section class="screen" id="screen-coupon" role="tabpanel" aria-label="소원권 쿠폰함">
+      <div class="room-hero">
+        <span class="rh-badge">🧂 소금이의 쿠폰함</span>
+        <h2>오늘은 뭐 받을까?</h2>
+        <p>작은 소원권을 담아 두고, 필요할 때 하나씩 뽑아 써요.</p>
+        <span class="rh-emo" aria-hidden="true">🎟️</span>
+      </div>
+
+      <div class="chips" id="couponChips"></div>
+
+      <div class="pick" id="couponPick">
+        <span class="pk-emo">🎟️</span>
+        <div class="pk-name">아직 안 뽑았어요</div>
+        <div class="pk-desc">아래 버튼을 누르면 쿠폰 하나를 뽑아 드려요</div>
+      </div>
+      <div class="btn-row"><button class="btn-add" type="button" id="couponDraw">🎟️ 쿠폰 뽑기</button></div>
+      <div class="btn-row" id="couponPickActs" hidden style="margin-top:8px">
+        <button class="btn-add ghost" type="button" id="couponUsePicked">✅ 이 쿠폰 사용하기</button>
+      </div>
+
+      <div class="sec-h"><span>🎁 아직 안 쓴 쿠폰</span><span class="cnt" id="couponOpenCnt"></span></div>
+      <div class="rowlist" id="couponList"></div>
+
+      <div class="sec-h"><span>🧾 사용 기록</span><span class="cnt" id="couponUsedCnt"></span></div>
+      <div class="rowlist" id="couponUsed"></div>
+
+      <div class="sec-h"><span>➕ 쿠폰 추가</span><span class="cnt">기본 쿠폰도 바로</span></div>
+      <form class="addbox" id="couponAddForm" autocomplete="off">
+        <input id="couponAddTitle" maxlength="24" placeholder="예: 마사지 10분" aria-label="쿠폰 이름">
+        <div class="ab-bot">
+          <select id="couponAddEmo" aria-label="쿠폰 그림"></select>
+          <input id="couponAddNote" maxlength="40" placeholder="설명 (선택)" aria-label="쿠폰 설명">
+        </div>
+        <button class="btn-add" type="submit">쿠폰 넣기</button>
+      </form>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn-add ghost" type="button" id="couponSeed">🎁 기본 쿠폰 6개 담기</button>
+      </div>
+      <p class="foot-note" id="couponNote"></p>
+    </section>
+
     <div class="page-foot"><span id="pageFoot"></span> · <button type="button" id="logoutBtn" class="linkbtn">로그아웃</button></div>
   </main>
 </div>
@@ -939,6 +1089,9 @@ function activate(id) {
   if (id === "screen-food") renderFood();
   if (id === "screen-webtoon") renderToon();
   if (id === "screen-date") renderDate();
+  if (id === "screen-anniv") renderAnniv();
+  if (id === "screen-wish") renderWish();
+  if (id === "screen-coupon") renderCoupon();
   const onTab = tabs.filter((b) => b.getAttribute("data-screen") === id)[0];
   if (onTab && onTab.scrollIntoView) {
     try { onTab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {}
@@ -2549,12 +2702,788 @@ $$("#quickRooms button").forEach((b) => {
   }
 })();
 
+/* ══════════════════ ☁️ 새 방 저장고 (로그인한 상태에서만 · 서버에 같이 저장) ══════════════════ */
+function tsVal(v) {
+  if (!v) return 0;
+  if (typeof v === "number") return v;
+  if (typeof v.toMillis === "function") return v.toMillis();
+  if (typeof v.seconds === "number") return v.seconds * 1000;
+  return 0;
+}
+function meName() {
+  if (!me) return "";
+  return String(me.displayName || (me.email || "").split("@")[0] || "").split(" ")[0];
+}
+function makeStore(colName, lsKey) {
+  return { col: colName, key: lsKey, items: [], live: false, blocked: false, writeBlocked: false, unsub: null, started: false };
+}
+function storeLocalLoad(s) {
+  return arr(lsJson(s.key, [])).map(function (x) { return Object.assign({}, x, { localOnly: true }); });
+}
+function storePersist(s) {
+  if (s.live) lsSave(s.key, s.items.filter(function (x) { return x.localOnly; }));
+  else lsSave(s.key, s.items);
+}
+function storeNote(s) {
+  if (!me) return "🔒 로그인하면 둘 다 같이 볼 수 있어요.";
+  if (s.live) return "☁️ 로그인한 계정에 저장돼요. 다른 기기에서도 똑같이 보여요.";
+  if (s.blocked) return "📱 지금은 이 기기에만 저장되고 있어요. 서버 저장 설정이 열리면 자동으로 같이 저장돼요.";
+  return "📱 이 기기에 저장되고 있어요.";
+}
+function storeStart(s, onChange) {
+  if (s.started || !me) return;
+  s.started = true;
+  if (!s.items.length) s.items = storeLocalLoad(s);
+  onChange();
+  try {
+    s.unsub = onSnapshot(collection(db, s.col), function (snap) {
+      const localOnly = s.items.filter(function (x) { return x.localOnly; });
+      s.live = true;
+      s.blocked = false;
+      s.items = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); }).concat(localOnly);
+      onChange();
+    }, function () {
+      s.live = false;
+      s.blocked = true;
+      if (!s.items.length) s.items = storeLocalLoad(s);
+      onChange();
+    });
+  } catch (e) {
+    s.blocked = true;
+    onChange();
+  }
+}
+function storeStop(s) {
+  if (s.unsub) { try { s.unsub(); } catch (e) {} }
+  s.unsub = null;
+  s.started = false;
+  s.live = false;
+  s.blocked = false;
+  s.items = [];
+}
+async function storeAdd(s, data, onChange) {
+  const who = { by: meName(), uid: me ? me.uid : "" };
+  if (s.live && !s.writeBlocked) {
+    try {
+      const ref = await addDoc(collection(db, s.col), Object.assign({}, data, who, { createdAt: serverTimestamp() }));
+      s.items = s.items.concat([Object.assign({}, data, who, { id: ref.id, createdAt: Date.now() })]);
+      onChange();
+      return;
+    } catch (e) {
+      s.writeBlocked = true;
+    }
+  }
+  s.items = s.items.concat([Object.assign({}, data, who, { id: newId(), createdAt: Date.now(), localOnly: true })]);
+  storePersist(s);
+  onChange();
+}
+async function storePatch(s, id, patch, onChange) {
+  s.items = s.items.map(function (x) { return x.id === id ? Object.assign({}, x, patch) : x; });
+  onChange();
+  if (s.live && !s.writeBlocked) {
+    try {
+      await setDoc(doc(db, s.col, id), patch, { merge: true });
+      return;
+    } catch (e) {
+      s.writeBlocked = true;
+    }
+  }
+  if (!s.live) {
+    s.items = s.items.map(function (x) { return x.id === id ? Object.assign({}, x, { localOnly: true }) : x; });
+    storePersist(s);
+    onChange();
+  }
+}
+async function storeRemove(s, id, onChange) {
+  s.items = s.items.filter(function (x) { return x.id !== id; });
+  onChange();
+  if (s.live && !s.writeBlocked) {
+    try {
+      await deleteDoc(doc(db, s.col, id));
+      return;
+    } catch (e) {
+      s.writeBlocked = true;
+    }
+  }
+  storePersist(s);
+}
+function loginNotice(lines) {
+  const box = el("div", "empty");
+  box.appendChild(el("span", "e", "🔒"));
+  arr(lines).forEach(function (t) { box.appendChild(el("div", "", t)); });
+  return box;
+}
+
+/* ══════════════ 🗓️ 기념일·디데이 방 ══════════════ */
+const annivStore = makeStore("anniversaries", "salt-anniv-v1");
+let annivYearly = true;
+function todayMidnight() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function annivNext(it) {
+  const t = todayMidnight();
+  const d = parseDate(String(it.date || "2000-01-01"));
+  if (!it.yearly) return d;
+  let c = new Date(t.getFullYear(), d.getMonth(), d.getDate());
+  if (c.getTime() < t.getTime()) c = new Date(t.getFullYear() + 1, d.getMonth(), d.getDate());
+  return c;
+}
+function annivDiff(it) {
+  return Math.round((annivNext(it).getTime() - todayMidnight().getTime()) / 86400000);
+}
+function annivWhen(it) {
+  const d = annivNext(it);
+  const md = d.getMonth() + 1 + "월 " + d.getDate() + "일";
+  if (!it.yearly) return md + " (" + WEEK[d.getDay()] + ")";
+  const start = parseDate(String(it.date || "2000-01-01"));
+  const years = d.getFullYear() - start.getFullYear();
+  return md + " (" + WEEK[d.getDay()] + ")" + (years > 0 ? " · " + years + "주년" : "");
+}
+function annivSorted() {
+  return annivStore.items.slice().sort(function (a, b) {
+    const da = annivDiff(a), db2 = annivDiff(b);
+    const pa = da < 0 ? 1 : 0, pb = db2 < 0 ? 1 : 0;
+    if (pa !== pb) return pa - pb;
+    return pa === 1 ? db2 - da : da - db2;
+  });
+}
+function annivRow(it) {
+  const d = annivDiff(it);
+  let cls = "frow";
+  if (d === 0) cls += " today";
+  else if (d > 0 && d <= 7) cls += " soon";
+  else if (d < 0) cls += " past";
+  const row = el("div", cls);
+  row.appendChild(el("div", "anniv-badge", d < 0 ? "지남" : d === 0 ? "오늘" : "D-" + d));
+  const main = el("div", "f-main");
+  const name = el("div", "f-name", it.name || "기념일");
+  if (it.yearly) name.appendChild(el("span", "pill wait", "매년"));
+  if (d === 0) name.appendChild(el("span", "pill", "오늘이에요"));
+  else if (d > 0 && d <= 7) name.appendChild(el("span", "pill", "곧이에요"));
+  main.appendChild(name);
+  main.appendChild(el("div", "f-sub", annivWhen(it)));
+  if (it.memo) main.appendChild(el("div", "f-sub", "📝 " + it.memo));
+  row.appendChild(main);
+  const acts = el("div", "f-acts");
+  const ed = el("button", "fdel", "✏️");
+  ed.type = "button";
+  ed.setAttribute("aria-label", (it.name || "기념일") + " 고치기");
+  ed.addEventListener("click", function () { openAnnivEdit(it); });
+  acts.appendChild(ed);
+  const del = el("button", "fdel", "✕");
+  del.type = "button";
+  del.setAttribute("aria-label", (it.name || "기념일") + " 삭제");
+  del.addEventListener("click", function () {
+    if (!window.confirm("이 기념일을 지울까요?")) return;
+    storeRemove(annivStore, it.id, renderAnniv);
+    toast("기념일을 지웠어요");
+  });
+  acts.appendChild(del);
+  row.appendChild(acts);
+  return row;
+}
+function renderAnniv() {
+  const list = $("#annivList");
+  if (!list) return;
+  const noteEl = $("#annivNote");
+  if (noteEl) noteEl.textContent = storeNote(annivStore);
+  const top = $("#annivTop");
+  const chips = $("#annivChips");
+  if (!me) {
+    if (top) top.hidden = true;
+    if (chips) chips.innerHTML = "";
+    list.innerHTML = "";
+    list.appendChild(loginNotice(["로그인하면 우리 기념일이 여기에 보여요.", "기념일은 로그인한 화면에서만 보이고 저장돼요."]));
+    return;
+  }
+  if (top) top.hidden = false;
+  const items = annivSorted();
+  const upcoming = items.filter(function (it) { return annivDiff(it) >= 0; });
+  const soon = upcoming.filter(function (it) { return annivDiff(it) <= 7; });
+  if (chips) {
+    chips.innerHTML = "";
+    chips.appendChild(el("span", "chip", "🎉 다가오는 날 " + upcoming.length + "개"));
+    chips.appendChild(el("span", "chip", soon.length ? "⏰ 7일 안에 " + soon.length + "개" : "🌱 7일 안엔 없어요"));
+  }
+  const nameEl = $("#annivTopName"), ddayEl = $("#annivTopDday");
+  if (nameEl && ddayEl) {
+    if (upcoming.length) {
+      const n = upcoming[0];
+      const d = annivDiff(n);
+      nameEl.textContent = (n.name || "기념일") + " · " + annivWhen(n);
+      ddayEl.textContent = d === 0 ? "오늘" : "D-" + d;
+    } else {
+      nameEl.textContent = items.length ? "예정된 기념일이 없어요" : "아직 넣은 기념일이 없어요";
+      ddayEl.textContent = "—";
+    }
+  }
+  list.innerHTML = "";
+  if (!items.length) {
+    const box = el("div", "empty");
+    box.innerHTML = '<span class="e">🗓️</span>아직 넣어 둔 기념일이 없어요.<br>아래에서 첫 기념일을 넣어 보세요.';
+    list.appendChild(box);
+    return;
+  }
+  items.forEach(function (it) { list.appendChild(annivRow(it)); });
+}
+function openAnnivEdit(it) {
+  const wrap = el("div");
+  const form = el("form", "addbox");
+  const name = document.createElement("input");
+  name.type = "text";
+  name.maxLength = 24;
+  name.value = it.name || "";
+  name.placeholder = "기념일 이름";
+  name.setAttribute("aria-label", "기념일 이름");
+  const bot = el("div", "ab-bot");
+  let yearly = !!it.yearly;
+  const yBtn = el("button", "segbtn" + (yearly ? " on" : ""), yearly ? "🔁 매년 반복" : "1회만");
+  yBtn.type = "button";
+  yBtn.setAttribute("aria-pressed", yearly ? "true" : "false");
+  yBtn.addEventListener("click", function () {
+    yearly = !yearly;
+    yBtn.classList.toggle("on", yearly);
+    yBtn.setAttribute("aria-pressed", yearly ? "true" : "false");
+    yBtn.textContent = yearly ? "🔁 매년 반복" : "1회만";
+  });
+  const date = document.createElement("input");
+  date.type = "date";
+  date.value = it.date || "";
+  date.setAttribute("aria-label", "기념일 날짜");
+  bot.appendChild(yBtn);
+  bot.appendChild(date);
+  const memo = document.createElement("input");
+  memo.type = "text";
+  memo.maxLength = 60;
+  memo.value = it.memo || "";
+  memo.placeholder = "챙길 메모 (선택)";
+  memo.setAttribute("aria-label", "챙길 메모");
+  const save = el("button", "btn-add", "저장");
+  save.type = "submit";
+  form.appendChild(name);
+  form.appendChild(bot);
+  form.appendChild(memo);
+  form.appendChild(save);
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const nm = name.value.trim();
+    if (!nm) { name.focus(); return; }
+    if (!date.value) { date.focus(); toast("날짜를 골라 주세요"); return; }
+    storePatch(annivStore, it.id, { name: nm.slice(0, 24), date: date.value, yearly: yearly, memo: memo.value.trim().slice(0, 60) }, renderAnniv);
+    closeInfo();
+    toast("기념일을 고쳤어요");
+  });
+  wrap.appendChild(form);
+  const del = el("button", "btn-add ghost", "이 기념일 지우기");
+  del.type = "button";
+  del.addEventListener("click", function () {
+    if (!window.confirm("이 기념일을 지울까요?")) return;
+    storeRemove(annivStore, it.id, renderAnniv);
+    closeInfo();
+    toast("기념일을 지웠어요");
+  });
+  wrap.appendChild(del);
+  openInfo("✏️ " + (it.name || "기념일"), "기념일 고치기", wrap);
+}
+$("#annivAddForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!me) { toast("로그인하면 저장할 수 있어요"); return; }
+  const nameEl = $("#annivAddName"), dateEl = $("#annivAddDate"), memoEl = $("#annivAddMemo");
+  const name = nameEl.value.trim();
+  if (!name) { nameEl.focus(); return; }
+  if (!dateEl.value) { dateEl.focus(); toast("날짜를 골라 주세요"); return; }
+  storeAdd(annivStore, { name: name.slice(0, 24), date: dateEl.value, yearly: annivYearly, memo: (memoEl.value || "").trim().slice(0, 60) }, renderAnniv);
+  nameEl.value = "";
+  dateEl.value = "";
+  memoEl.value = "";
+  toast(annivYearly ? "매년 반복하는 기념일로 넣었어요" : "기념일을 넣었어요");
+});
+$("#annivYearlyBtn").addEventListener("click", function () {
+  annivYearly = !annivYearly;
+  const b = $("#annivYearlyBtn");
+  b.classList.toggle("on", annivYearly);
+  b.setAttribute("aria-pressed", annivYearly ? "true" : "false");
+  b.textContent = annivYearly ? "🔁 매년 반복" : "1회만";
+});
+
+/* ══════════════ 📍 가볼 곳 위시리스트 ══════════════ */
+const wishStore = makeStore("wishes", "salt-wish-v1");
+const WISH_CATS = [
+  { k: "all", e: "📍", l: "전체" },
+  { k: "food", e: "🍽️", l: "맛집" },
+  { k: "cafe", e: "☕", l: "카페" },
+  { k: "trip", e: "✈️", l: "여행지" },
+  { k: "play", e: "🎡", l: "놀거리" },
+  { k: "etc", e: "📌", l: "기타" }
+];
+const WISH_VIEWS = [
+  { k: "all", e: "📋", l: "전체" },
+  { k: "want", e: "🎯", l: "가고 싶어" },
+  { k: "done", e: "✅", l: "다녀왔어" }
+];
+let wishCat = "all";
+let wishView = "all";
+function wishCatInfo(k) {
+  return WISH_CATS.filter(function (c) { return c.k === k; })[0] || WISH_CATS[WISH_CATS.length - 1];
+}
+function wishSorted() {
+  return wishStore.items.slice().sort(function (a, b) {
+    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+    return tsVal(b.createdAt) - tsVal(a.createdAt);
+  });
+}
+function renderWishCats() {
+  const wrap = $("#wishCats");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  WISH_CATS.forEach(function (c) {
+    const b = el("button", "segbtn" + (wishCat === c.k ? " on" : ""), c.e + " " + c.l);
+    b.type = "button";
+    b.setAttribute("aria-pressed", wishCat === c.k ? "true" : "false");
+    b.addEventListener("click", function () { wishCat = c.k; renderWishCats(); renderWishList(); });
+    wrap.appendChild(b);
+  });
+}
+function renderWishViews() {
+  const wrap = $("#wishViews");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  WISH_VIEWS.forEach(function (v) {
+    const b = el("button", "segbtn" + (wishView === v.k ? " on" : ""), v.e + " " + v.l);
+    b.type = "button";
+    b.setAttribute("aria-pressed", wishView === v.k ? "true" : "false");
+    b.addEventListener("click", function () { wishView = v.k; renderWishViews(); renderWishList(); });
+    wrap.appendChild(b);
+  });
+}
+function wishRow(it) {
+  const row = el("div", "frow");
+  row.appendChild(el("span", "f-emo", wishCatInfo(it.cat).e));
+  const main = el("div", "f-main");
+  const name = el("div", "f-name", it.title || "갈 곳");
+  name.appendChild(el("span", "pill" + (it.done ? " done" : " wait"), it.done ? "다녀옴" : "가고 싶어"));
+  main.appendChild(name);
+  const meta = [wishCatInfo(it.cat).l];
+  if (it.region) meta.push(it.region);
+  main.appendChild(el("div", "f-sub", meta.join(" · ")));
+  if (it.memo) main.appendChild(el("div", "f-sub", "📝 " + it.memo));
+  if (it.done) {
+    main.appendChild(el("div", "f-sub", it.review ? "💬 " + it.review : "한줄평을 남겨 보세요"));
+    const t = tsVal(it.doneAt);
+    if (t) {
+      const dt = new Date(t);
+      main.appendChild(el("div", "f-sub", "다녀온 날 " + (dt.getMonth() + 1) + "월 " + dt.getDate() + "일"));
+    }
+  }
+  row.appendChild(main);
+  const acts = el("div", "f-acts");
+  const swWrap = el("div", "tsw-wrap");
+  const sw = el("button", "tsw" + (it.done ? " on" : ""));
+  sw.type = "button";
+  sw.setAttribute("role", "switch");
+  sw.setAttribute("aria-checked", it.done ? "true" : "false");
+  sw.setAttribute("aria-label", (it.title || "갈 곳") + " 다녀왔어요");
+  sw.addEventListener("click", function () {
+    if (!it.done) {
+      storePatch(wishStore, it.id, { done: true, doneAt: Date.now(), doneBy: meName() }, renderWish);
+      toast("다녀온 곳으로 기록했어요. 한줄평을 남겨 보세요");
+    } else {
+      storePatch(wishStore, it.id, { done: false, doneAt: null }, renderWish);
+      toast("가고 싶은 곳으로 되돌렸어요");
+    }
+  });
+  swWrap.appendChild(sw);
+  swWrap.appendChild(el("div", "tsw-cap", it.done ? "다녀옴" : "가봤어요"));
+  acts.appendChild(swWrap);
+  const ed = el("button", "fdel", "✏️");
+  ed.type = "button";
+  ed.setAttribute("aria-label", (it.title || "갈 곳") + " 고치기");
+  ed.addEventListener("click", function () { openWishEdit(it); });
+  acts.appendChild(ed);
+  const del = el("button", "fdel", "✕");
+  del.type = "button";
+  del.setAttribute("aria-label", (it.title || "갈 곳") + " 삭제");
+  del.addEventListener("click", function () {
+    if (!window.confirm("이 곳을 목록에서 지울까요?")) return;
+    storeRemove(wishStore, it.id, renderWish);
+    toast("목록에서 지웠어요");
+  });
+  acts.appendChild(del);
+  row.appendChild(acts);
+  return row;
+}
+function renderWishList() {
+  const wrap = $("#wishList");
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  if (!me) {
+    wrap.appendChild(loginNotice(["로그인하면 같이 가고 싶은 곳 목록이 여기에 보여요."]));
+    return;
+  }
+  let list = wishSorted();
+  if (wishCat !== "all") list = list.filter(function (x) { return (x.cat || "etc") === wishCat; });
+  if (wishView === "want") list = list.filter(function (x) { return !x.done; });
+  if (wishView === "done") list = list.filter(function (x) { return !!x.done; });
+  if (!list.length) {
+    const box = el("div", "empty");
+    if (wishView === "done") box.innerHTML = '<span class="e">🎒</span>아직 다녀온 곳이 없어요.<br>다녀오면 스위치를 켜고 한줄평을 남겨 보세요.';
+    else if (!wishStore.items.length) box.innerHTML = '<span class="e">📍</span>아직 담아 둔 곳이 없어요.<br>아래에서 가보고 싶은 곳을 하나 넣어 보세요.';
+    else box.innerHTML = '<span class="e">🔍</span>이 조건에 맞는 곳이 없어요.<br>다른 카테고리로 골라 보세요.';
+    wrap.appendChild(box);
+    return;
+  }
+  list.forEach(function (it) { wrap.appendChild(wishRow(it)); });
+}
+function renderWish() {
+  const noteEl = $("#wishNote");
+  if (noteEl) noteEl.textContent = storeNote(wishStore);
+  renderWishCats();
+  renderWishViews();
+  const chips = $("#wishChips");
+  if (chips) {
+    chips.innerHTML = "";
+    if (!me) {
+      chips.appendChild(el("span", "chip", "🔒 로그인하면 보여요"));
+    } else {
+      const want = wishStore.items.filter(function (x) { return !x.done; }).length;
+      const done = wishStore.items.filter(function (x) { return !!x.done; }).length;
+      chips.appendChild(el("span", "chip", "🎯 가고 싶어 " + want + "곳"));
+      chips.appendChild(el("span", "chip", "✅ 다녀왔어 " + done + "곳"));
+    }
+  }
+  const sel = $("#wishAddCat");
+  if (sel && !sel.options.length) {
+    WISH_CATS.filter(function (c) { return c.k !== "all"; }).forEach(function (c) {
+      const o = document.createElement("option");
+      o.value = c.k;
+      o.textContent = c.e + " " + c.l;
+      sel.appendChild(o);
+    });
+  }
+  renderWishList();
+}
+function openWishEdit(it) {
+  const wrap = el("div");
+  const form = el("form", "addbox");
+  const title = document.createElement("input");
+  title.type = "text";
+  title.maxLength = 30;
+  title.value = it.title || "";
+  title.placeholder = "갈 곳 이름";
+  title.setAttribute("aria-label", "갈 곳 이름");
+  const bot = el("div", "ab-bot");
+  const sel = document.createElement("select");
+  sel.setAttribute("aria-label", "갈 곳 카테고리");
+  WISH_CATS.filter(function (c) { return c.k !== "all"; }).forEach(function (c) {
+    const o = document.createElement("option");
+    o.value = c.k;
+    o.textContent = c.e + " " + c.l;
+    if ((it.cat || "etc") === c.k) o.selected = true;
+    sel.appendChild(o);
+  });
+  const region = document.createElement("input");
+  region.type = "text";
+  region.maxLength = 12;
+  region.value = it.region || "";
+  region.placeholder = "지역 (선택)";
+  region.setAttribute("aria-label", "지역");
+  bot.appendChild(sel);
+  bot.appendChild(region);
+  const memo = document.createElement("input");
+  memo.type = "text";
+  memo.maxLength = 60;
+  memo.value = it.memo || "";
+  memo.placeholder = "메모 (선택)";
+  memo.setAttribute("aria-label", "메모");
+  const review = document.createElement("input");
+  review.type = "text";
+  review.maxLength = 80;
+  review.value = it.review || "";
+  review.placeholder = "한줄평 (다녀온 뒤에)";
+  review.setAttribute("aria-label", "한줄평");
+  const save = el("button", "btn-add", "저장");
+  save.type = "submit";
+  form.appendChild(title);
+  form.appendChild(bot);
+  form.appendChild(memo);
+  form.appendChild(review);
+  form.appendChild(save);
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const nm = title.value.trim();
+    if (!nm) { title.focus(); return; }
+    storePatch(wishStore, it.id, {
+      title: nm.slice(0, 30),
+      cat: sel.value || "etc",
+      region: region.value.trim().slice(0, 12),
+      memo: memo.value.trim().slice(0, 60),
+      review: review.value.trim().slice(0, 80)
+    }, renderWish);
+    closeInfo();
+    toast("저장했어요");
+  });
+  wrap.appendChild(form);
+  const del = el("button", "btn-add ghost", "이 곳 지우기");
+  del.type = "button";
+  del.addEventListener("click", function () {
+    if (!window.confirm("이 곳을 목록에서 지울까요?")) return;
+    storeRemove(wishStore, it.id, renderWish);
+    closeInfo();
+    toast("목록에서 지웠어요");
+  });
+  wrap.appendChild(del);
+  openInfo("✏️ " + (it.title || "갈 곳"), it.done ? "다녀온 곳 · 한줄평 고치기" : "갈 곳 고치기", wrap);
+}
+$("#wishAddForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!me) { toast("로그인하면 저장할 수 있어요"); return; }
+  const titleEl = $("#wishAddTitle"), regionEl = $("#wishAddRegion"), memoEl = $("#wishAddMemo");
+  const title = titleEl.value.trim();
+  if (!title) { titleEl.focus(); return; }
+  storeAdd(wishStore, {
+    title: title.slice(0, 30),
+    cat: $("#wishAddCat").value || "etc",
+    region: (regionEl.value || "").trim().slice(0, 12),
+    memo: (memoEl.value || "").trim().slice(0, 60),
+    done: false,
+    review: ""
+  }, renderWish);
+  titleEl.value = "";
+  regionEl.value = "";
+  memoEl.value = "";
+  wishView = "all";
+  renderWishViews();
+  renderWishList();
+  toast("위시리스트에 담았어요");
+});
+
+/* ══════════════ 🎟️ 소원권·미션 쿠폰함 ══════════════ */
+const couponStore = makeStore("coupons", "salt-coupon-v1");
+const COUPON_EMOS = ["🎟️", "🧖", "🍽️", "☕", "🍦", "🍿", "🎬", "🧹", "💆", "🎁", "🛌", "🚗"];
+const COUPON_DEFAULTS = [
+  { em: "🧖", title: "마사지 10분", note: "어깨든 발이든, 10분 동안 마음대로" },
+  { em: "🍽️", title: "저녁 한 끼 쏘기", note: "먹고 싶은 메뉴로 골라서" },
+  { em: "🧹", title: "설거지 면제", note: "오늘 설거지는 상대가 맡아요" },
+  { em: "☕", title: "커피 한 잔", note: "산책하다가 아무 때나" },
+  { em: "🎬", title: "보고 싶은 거 정하기", note: "오늘 볼 것은 이 쿠폰 쓴 사람 마음" },
+  { em: "💆", title: "칭찬 세 가지", note: "진심으로, 세 가지" }
+];
+let couponPickId = "";
+let couponRolling = false;
+function couponOpen() {
+  return couponStore.items.filter(function (x) { return !x.used; });
+}
+function couponCands() { return couponOpen(); }
+function couponPaint(c, mode) {
+  const box = $("#couponPick");
+  if (!box) return;
+  box.className = "pick" + (mode ? " " + mode : "");
+  box.innerHTML = "";
+  const acts = $("#couponPickActs");
+  if (!c) {
+    box.appendChild(el("span", "pk-emo", "🎟️"));
+    box.appendChild(el("div", "pk-name", "아직 안 뽑았어요"));
+    box.appendChild(el("div", "pk-desc", couponCands().length ? "아래 버튼을 누르면 쿠폰 하나를 뽑아 드려요" : "먼저 쿠폰을 넣어 주세요. 기본 쿠폰도 바로 담을 수 있어요"));
+    if (acts) acts.hidden = true;
+    return;
+  }
+  box.appendChild(el("span", "pk-tag", "🎟️ 우리 쿠폰"));
+  box.appendChild(el("span", "pk-emo", c.em || "🎟️"));
+  box.appendChild(el("div", "pk-name", c.title || "쿠폰"));
+  if (c.note) box.appendChild(el("div", "pk-desc", c.note));
+  if (acts) acts.hidden = false;
+}
+function couponRow(it, used) {
+  const row = el("div", "ticket" + (used ? " used" : ""));
+  row.appendChild(el("div", "tk-emo", it.em || "🎟️"));
+  const main = el("div", "tk-main");
+  main.appendChild(el("div", "tk-name", it.title || "쿠폰"));
+  main.appendChild(el("div", "tk-sub", it.note || "작은 소원권"));
+  if (used) {
+    const bits = [];
+    const t = tsVal(it.usedAt);
+    if (t) {
+      const d = new Date(t);
+      bits.push((d.getMonth() + 1) + "월 " + d.getDate() + "일");
+    }
+    if (it.usedBy) bits.push(it.usedBy);
+    main.appendChild(el("div", "tk-sub", "사용함" + (bits.length ? " · " + bits.join(" · ") : "")));
+  } else if (it.by) {
+    main.appendChild(el("div", "tk-sub", it.by + " 님이 넣었어요"));
+  }
+  row.appendChild(main);
+  const acts = el("div", "tk-acts");
+  if (!used) {
+    const use = el("button", "btn-mini solid", "사용하기");
+    use.type = "button";
+    use.setAttribute("aria-label", (it.title || "쿠폰") + " 사용하기");
+    use.addEventListener("click", function () { useCoupon(it); });
+    acts.appendChild(use);
+  } else {
+    const back = el("button", "btn-mini", "되돌리기");
+    back.type = "button";
+    back.setAttribute("aria-label", (it.title || "쿠폰") + " 사용 취소");
+    back.addEventListener("click", function () {
+      storePatch(couponStore, it.id, { used: false, usedAt: null, usedBy: "" }, renderCoupon);
+      toast("다시 쓸 수 있게 돌려놨어요");
+    });
+    acts.appendChild(back);
+  }
+  const del = el("button", "fdel", "✕");
+  del.type = "button";
+  del.setAttribute("aria-label", (it.title || "쿠폰") + " 삭제");
+  del.addEventListener("click", function () {
+    if (!window.confirm("이 쿠폰을 지울까요?")) return;
+    if (couponPickId === it.id) couponPickId = "";
+    storeRemove(couponStore, it.id, renderCoupon);
+    toast("쿠폰을 지웠어요");
+  });
+  acts.appendChild(del);
+  row.appendChild(acts);
+  return row;
+}
+function useCoupon(it) {
+  if (!it) return;
+  if (couponPickId === it.id) couponPickId = "";
+  storePatch(couponStore, it.id, { used: true, usedAt: Date.now(), usedBy: meName() }, renderCoupon);
+  toast("쿠폰을 썼어요 🎉");
+}
+function renderCoupon() {
+  const noteEl = $("#couponNote");
+  if (noteEl) noteEl.textContent = storeNote(couponStore);
+  const list = $("#couponList"), usedBox = $("#couponUsed");
+  if (!list || !usedBox) return;
+  const chips = $("#couponChips");
+  if (!me) {
+    if (chips) chips.innerHTML = "";
+    list.innerHTML = "";
+    list.appendChild(loginNotice(["로그인하면 우리 쿠폰함이 여기에 보여요."]));
+    usedBox.innerHTML = "";
+    couponPaint(null, "");
+    $("#couponPick").hidden = true;
+    $("#couponDraw").disabled = true;
+    $("#couponDraw").textContent = "🎟️ 쿠폰 뽑기";
+    return;
+  }
+  $("#couponPick").hidden = false;
+  $("#couponDraw").disabled = false;
+  const open = couponStore.items.filter(function (x) { return !x.used; }).sort(function (a, b) { return tsVal(b.createdAt) - tsVal(a.createdAt); });
+  const used = couponStore.items.filter(function (x) { return !!x.used; }).sort(function (a, b) { return tsVal(b.usedAt) - tsVal(a.usedAt); });
+  if (chips) {
+    chips.innerHTML = "";
+    chips.appendChild(el("span", "chip", "🎁 남은 쿠폰 " + open.length + "장"));
+    chips.appendChild(el("span", "chip", "🧾 사용 기록 " + used.length + "개"));
+  }
+  $("#couponOpenCnt").textContent = open.length + "장";
+  $("#couponUsedCnt").textContent = used.length + "개";
+  list.innerHTML = "";
+  if (!open.length) {
+    const box = el("div", "empty");
+    box.innerHTML = '<span class="e">🎟️</span>아직 안 쓴 쿠폰이 없어요.<br>아래에서 한 장 넣거나 기본 쿠폰을 담아 보세요.';
+    list.appendChild(box);
+  } else {
+    open.forEach(function (it) { list.appendChild(couponRow(it, false)); });
+  }
+  usedBox.innerHTML = "";
+  if (!used.length) {
+    const box = el("div", "empty");
+    box.innerHTML = '<span class="e">🧾</span>아직 쓴 쿠폰이 없어요.<br>하나 쓰면 여기에 날짜가 남아요.';
+    usedBox.appendChild(box);
+  } else {
+    used.forEach(function (it) { usedBox.appendChild(couponRow(it, true)); });
+  }
+  const picked = couponPickId ? couponStore.items.filter(function (x) { return x.id === couponPickId && !x.used; })[0] : null;
+  if (!picked) couponPickId = "";
+  couponPaint(picked || null, picked ? "done" : "");
+  $("#couponDraw").textContent = picked ? "🔄 다시 뽑기" : "🎟️ 쿠폰 뽑기";
+}
+$("#couponDraw").addEventListener("click", function () {
+  if (couponRolling) return;
+  if (!me) { toast("로그인하면 뽑을 수 있어요"); return; }
+  const cands = couponCands();
+  if (!cands.length) { toast("먼저 쿠폰을 넣어 주세요"); return; }
+  couponRolling = true;
+  $("#couponDraw").textContent = "두근두근…";
+  spinPick({
+    box: $("#couponPick"),
+    cands: cands,
+    paint: couponPaint,
+    btn: $("#couponDraw"),
+    doneText: "🔄 다시 뽑기",
+    onDone: function (c) {
+      couponPickId = c.id;
+      couponRolling = false;
+      const acts = $("#couponPickActs");
+      if (acts) acts.hidden = false;
+    }
+  });
+});
+$("#couponUsePicked").addEventListener("click", function () {
+  const picked = couponPickId ? couponStore.items.filter(function (x) { return x.id === couponPickId && !x.used; })[0] : null;
+  if (!picked) { toast("먼저 쿠폰을 뽑아 주세요"); return; }
+  useCoupon(picked);
+});
+$("#couponAddForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (!me) { toast("로그인하면 저장할 수 있어요"); return; }
+  const titleEl = $("#couponAddTitle"), noteEl = $("#couponAddNote");
+  const title = titleEl.value.trim();
+  if (!title) { titleEl.focus(); return; }
+  storeAdd(couponStore, {
+    em: $("#couponAddEmo").value || "🎟️",
+    title: title.slice(0, 24),
+    note: (noteEl.value || "").trim().slice(0, 40),
+    used: false
+  }, renderCoupon);
+  titleEl.value = "";
+  noteEl.value = "";
+  toast("쿠폰을 넣었어요");
+});
+$("#couponSeed").addEventListener("click", function () {
+  if (!me) { toast("로그인하면 담을 수 있어요"); return; }
+  const have = couponStore.items.map(function (x) { return String(x.title || "").trim(); });
+  const adds = COUPON_DEFAULTS.filter(function (d) { return have.indexOf(d.title) < 0; });
+  if (!adds.length) { toast("기본 쿠폰은 이미 다 담겨 있어요"); return; }
+  adds.forEach(function (d) {
+    storeAdd(couponStore, { em: d.em, title: d.title, note: d.note, used: false }, renderCoupon);
+  });
+  toast(adds.length + "장 담았어요");
+});
+(function fillCouponEmos() {
+  const sel = $("#couponAddEmo");
+  if (!sel || sel.options.length) return;
+  COUPON_EMOS.forEach(function (em) {
+    const o = document.createElement("option");
+    o.value = em;
+    o.textContent = em;
+    sel.appendChild(o);
+  });
+})();
+
+/* ───────── 새 방 저장고 시작·정리 ───────── */
+function startNewRooms() {
+  storeStart(annivStore, renderAnniv);
+  storeStart(wishStore, renderWish);
+  storeStart(couponStore, renderCoupon);
+}
+function stopNewRooms() {
+  storeStop(annivStore);
+  storeStop(wishStore);
+  storeStop(couponStore);
+  couponPickId = "";
+  renderAnniv();
+  renderWish();
+  renderCoupon();
+}
+renderAnniv();
+renderWish();
+renderCoupon();
+
 /* ───────── 로그인 상태에 따라 ───────── */
 onAuthStateChanged(auth, async (user) => {
   me = user;
   if (!user) {
     if (unsubMemos) { unsubMemos(); unsubMemos = null; }
     memos = []; renderMemos();
+    stopNewRooms();
     showGate("등록된 구글 계정으로 로그인해 주세요.", false);
     return;
   }
@@ -2567,6 +3496,7 @@ onAuthStateChanged(auth, async (user) => {
     if (Object.keys(content).length) applyContent(content);
     else $("#greetTitle").textContent = "아직 내용이 비어 있어요";
     startMemos();
+    startNewRooms();
     hideGate();
   } catch (err) {
     showGate((user.email || "이 계정") + "은(는) 이 비서실에 등록되지 않은 계정이에요.", true);
