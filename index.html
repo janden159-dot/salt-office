@@ -625,6 +625,76 @@
   body.theme-basic .ticket{background:#fff;border-color:#e7e7e3;box-shadow:none}
   body.theme-basic .ticket .tk-emo{background:#fafafa}
   body.theme-basic .anniv-badge{background:#f4f4f1;border-color:#e3e3df}
+
+  /* ── 새 방: 💬 AI 대화방 (소금 · 열뮤 · 클로드) ── */
+  .ai-roles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:12px}
+  .ai-roles div{
+    background:#fffdf8;border:1px solid #f1e5d4;border-radius:15px;padding:9px 7px;text-align:center;
+    font-size:10.8px;line-height:1.42;color:var(--ink2);word-break:keep-all;
+  }
+  .ai-roles b{display:block;font-size:12px;color:var(--ink);letter-spacing:-.2px;margin-bottom:2px}
+  .chat-feed{display:flex;flex-direction:column;gap:9px;margin-bottom:4px}
+  .ai-msg{
+    display:flex;gap:10px;align-items:flex-start;padding:12px 13px;border-radius:17px;
+    background:#fffdf8;border:1px solid #f1e5d4;box-shadow:0 3px 10px rgba(138,100,64,.05);
+    animation:fade .25s ease both;
+  }
+  .ai-msg.mine{background:linear-gradient(165deg,#fffaf2,#fdf2e1);border-color:#efdcc0}
+  .ai-msg.sys{padding:10px 12px;background:#fffbf4;border-style:dashed;box-shadow:none}
+  .ai-ava{
+    flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:18px;
+    background:#fff5e6;border:1px solid #f0dfc7;
+  }
+  .ai-msg.sogeum .ai-ava{background:#eaf3ff;border-color:#d6e6f7}
+  .ai-msg.muse .ai-ava{background:#f4ebff;border-color:#e5d5f8}
+  .ai-msg.claude .ai-ava{background:#fdf1d9;border-color:#f1ddb8}
+  .ai-msg.mine .ai-ava{background:#e8f6ec;border-color:#cfe9d7}
+  .ai-msg.sys .ai-ava{background:#fdf6ea;border-color:#eedfcc;font-size:16px}
+  .ai-body{flex:1;min-width:0}
+  .ai-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+  .ai-who{font-size:11.5px;font-weight:800;letter-spacing:-.2px;padding:3px 9px;border-radius:999px;line-height:1.3}
+  .ai-msg.sogeum .ai-who{background:#eaf3ff;color:#3b6a93}
+  .ai-msg.muse .ai-who{background:#f4ebff;color:#7a4fa6}
+  .ai-msg.claude .ai-who{background:#fdf1d9;color:#92641f}
+  .ai-msg.mine .ai-who{background:#e8f6ec;color:#2f7d52}
+  .ai-msg.sys .ai-who{background:#fdf6ea;color:#9a7a5c}
+  .ai-time{font-size:10.5px;color:var(--ink3)}
+  .ai-text{font-size:13.2px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+  .ai-msg.sys .ai-text{font-size:12.2px;color:var(--ink2)}
+  .ai-del{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1px solid #eedfcc;background:#fdf6ea;
+    color:#b08a6c;font-size:13px;line-height:1;cursor:pointer;font-family:inherit;display:grid;place-items:center;
+    transition:transform .15s ease,background .2s;
+  }
+  .ai-del:active{transform:scale(.9);background:#f8e7d6}
+  .ai-form{display:flex;flex-direction:column;gap:7px;margin:0 0 10px}
+  .ai-form textarea{
+    font:inherit;font-size:13.5px;color:var(--ink);width:100%;min-height:64px;resize:vertical;
+    padding:12px 13px;border-radius:15px;border:1.5px solid #eddfca;background:#fffdf8;outline:none;line-height:1.5;
+  }
+  .ai-form textarea:focus{border-color:#d9b98f;box-shadow:0 0 0 3px rgba(217,185,143,.18)}
+  .ai-form textarea::placeholder{color:#c0ac98}
+  .ai-form .ab-bot{display:flex;gap:7px}
+  .ai-form select{
+    flex:1;min-width:0;font:inherit;font-size:12.5px;color:var(--ink);background:#fffdf8;
+    border:1.5px solid #eddfca;border-radius:14px;padding:10px 11px;outline:none;
+  }
+  .ai-form .btn-add{flex:0 0 auto;padding:11px 16px;font-size:13.5px}
+  .ai-brief{
+    background:#fffdf8;border:1px solid #f1e5d4;border-radius:16px;padding:13px 14px;
+    font-size:12.5px;line-height:1.62;white-space:pre-wrap;color:var(--ink);
+    user-select:text;-webkit-user-select:text;word-break:break-word;
+  }
+  .ai-copy{
+    font:inherit;font-size:13px;font-weight:800;color:#fff;cursor:pointer;border:none;border-radius:13px;
+    padding:11px 14px;background:linear-gradient(160deg,#bd8d61,#9d6c45);box-shadow:0 7px 16px rgba(150,105,63,.26);
+    width:100%;margin-top:8px;transition:transform .15s ease;
+  }
+  .ai-copy:active{transform:scale(.97)}
+  .ai-copy.done{background:#e8f6ec;color:#2f7d52;box-shadow:none}
+  .quick .q-wide{grid-column:1 / -1}
+  body.theme-basic .ai-msg,body.theme-basic .ai-brief,body.theme-basic .ai-roles div{background:#fff;border-color:#e7e7e3;box-shadow:none}
+  body.theme-basic .ai-copy{background:#4c4c48;box-shadow:none}
 </style>
 </head>
 <body>
@@ -663,6 +733,7 @@
     <button class="tab" role="tab" aria-selected="false" data-screen="screen-anniv">🗓️ 기념일</button>
     <button class="tab" role="tab" aria-selected="false" data-screen="screen-wish">📍 위시</button>
     <button class="tab" role="tab" aria-selected="false" data-screen="screen-coupon">🎟️ 쿠폰</button>
+    <button class="tab" role="tab" aria-selected="false" data-screen="screen-ai">💬 AI 방</button>
   </nav>
   </div>
 
@@ -711,6 +782,7 @@
         <button type="button" data-screen="screen-anniv"><span class="q-emo">🗓️</span><span class="q-tx">기념일 방<br>디데이 세기</span></button>
         <button type="button" data-screen="screen-wish"><span class="q-emo">📍</span><span class="q-tx">위시리스트<br>가고 싶은 곳</span></button>
         <button type="button" data-screen="screen-coupon"><span class="q-emo">🎟️</span><span class="q-tx">쿠폰함<br>소원권 뽑기</span></button>
+        <button type="button" class="q-wide" data-screen="screen-ai"><span class="q-emo">💬</span><span class="q-tx">AI 대화방<br>소금·열뮤·클로드가 나눈 말과 작업 기록, 외관 기준 브리프</span></button>
       </div>
     </section>
 
@@ -987,6 +1059,46 @@
       <p class="foot-note" id="couponNote"></p>
     </section>
 
+    <!-- ═══ 💬 AI 대화방 (소금 · 열뮤 · 클로드) ═══ -->
+    <section class="screen" id="screen-ai" role="tabpanel" aria-label="AI 대화방">
+      <div class="room-hero">
+        <span class="rh-badge">🧂 소금이의 AI 대화방</span>
+        <h2>소금 · 열뮤 · 클로드</h2>
+        <p>소금이가 웹 뮤즈(열뮤)와 웹 클로드를 오가며 나눈 말과 작업 기록을 단톡방처럼 모아 둔 방이에요.</p>
+        <span class="rh-emo" aria-hidden="true">💬</span>
+      </div>
+
+      <div class="ai-roles">
+        <div><b>🧂 소금</b>총괄 · 원본 대조 검수</div>
+        <div><b>🎨 열뮤 (Muse)</b>인스타 · 아이디어 · 시안</div>
+        <div><b>📝 클로드</b>긴 글 초안 · 문안 기획</div>
+      </div>
+
+      <div class="chips" id="aiChips"></div>
+
+      <div class="sec-h"><span>💬 대화 · 작업 기록</span><span class="cnt" id="aiFeedCnt"></span></div>
+      <div class="chat-feed" id="aiFeed"></div>
+
+      <div class="sec-h"><span>✍️ 새 메모 · 전달 기록 남기기</span><span class="cnt">로그인하면 실시간으로 같이 봐요</span></div>
+      <form class="ai-form" id="aiAddForm" autocomplete="off">
+        <textarea id="aiAddText" maxlength="600" placeholder="떠오른 메모, 소금이·열뮤·클로드에게 전할 말을 적어 두세요." aria-label="AI 대화방에 남길 메모"></textarea>
+        <div class="ab-bot">
+          <select id="aiAddKind" aria-label="누구에게 남길지">
+            <option value="me">✍️ 내 메모</option>
+            <option value="sogeum">🧂 소금에게 전달</option>
+            <option value="muse">🎨 열뮤에게 전달</option>
+            <option value="claude">📝 클로드에게 전달</option>
+          </select>
+          <button class="btn-add" type="submit">남기기</button>
+        </div>
+      </form>
+
+      <div class="sec-h"><span>📋 멍탱곰 · 햄찌 외관 기준 브리프</span><span class="cnt">복사해서 그대로 붙여넣기</span></div>
+      <div class="ai-brief" id="aiBrief"></div>
+      <button class="ai-copy" type="button" id="aiBriefCopy">📋 브리프 전체 복사</button>
+      <p class="foot-note" id="aiNote"></p>
+    </section>
+
     <div class="page-foot"><span id="pageFoot"></span> · <button type="button" id="logoutBtn" class="linkbtn">로그아웃</button></div>
   </main>
 </div>
@@ -1092,6 +1204,7 @@ function activate(id) {
   if (id === "screen-anniv") renderAnniv();
   if (id === "screen-wish") renderWish();
   if (id === "screen-coupon") renderCoupon();
+  if (id === "screen-ai") renderAi();
   const onTab = tabs.filter((b) => b.getAttribute("data-screen") === id)[0];
   if (onTab && onTab.scrollIntoView) {
     try { onTab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (e) {}
@@ -3458,24 +3571,171 @@ $("#couponSeed").addEventListener("click", function () {
   });
 })();
 
+/* ══════════════ 💬 AI 대화방 (소금 · 열뮤 · 클로드) ══════════════ */
+const aiStore = makeStore("ai_logs", "salt-ai-logs-v1");
+const AI_BRIEF = `[멍탱곰 & 햄찌 캐릭터 기준]
+1. 멍탱곰
+- 체형: 둥글납작한 모찌 체형의 크림색 아기 곰 (#FEF2DC)
+- 선: 굵고 약간 투박한 검정 손그림 외곽선 (#0A0606)
+- 표정: 바깥쪽이 살짝 처진 납작한 가로 타원 눈, 작은 점 코, 입 없음 (과장된 표정·입 크게 벌리기 금지, 무심하고 담백한 표정)
+- 볼: 연분홍 볼터치 (#FDB2A0)
+
+2. 햄찌 (친구)
+- 체형: 동글동글 통통한 모찌 체형 햄스터
+- 색감: 머리·귀·작은 꼬리는 연갈색(#EAB981), 얼굴 아래·배는 크림색(#FEF2DC) 투톤
+- 표정: 동그란 까만 점 눈, 작은 ω 모양 입, 크게 동그란 분홍 볼터치
+- 손발: 분홍빛 작은 손발, 굵은 검정 손그림 선`;
+const AI_LOG_KINDS = {
+  me: { label: "✍️ 내 메모", emoji: "✍️" },
+  sogeum: { label: "📤 소금에게 전달", emoji: "🧂" },
+  muse: { label: "📤 열뮤에게 전달", emoji: "🎨" },
+  claude: { label: "📤 클로드에게 전달", emoji: "📝" }
+};
+const AI_BASE_LOGS = [
+  { cls: "sogeum", emoji: "🧂", label: "소금 → 열뮤", time: "12/19 11:48",
+    text: "멍탱곰(#FEF2DC, 납작 타원 눈, 입 없음)과 투톤 햄찌(#EAB981·ω입) 원본 외관 기준 전달 완료." },
+  { cls: "muse", emoji: "🎨", label: "열뮤 (Muse)", time: "12/19 11:52",
+    text: "수정된 외관으로 12초 귤 까먹는 영상 v2(meongtaenggom-tangerine-v2.mp4) 제작 완료." },
+  { cls: "sogeum", emoji: "🧂", label: "소금 (검수 결과)", time: "12/19 11:54",
+    text: "6프레임 크로스 체크: 멍탱곰·햄찌 얼굴은 원본과 비슷해졌으나 1컷(깐 귤)→2~6컷(안 깐 통귤)으로 순서가 거꾸로 가고, 햄찌 4~6컷 손·껍질이 뭉개져 재수정 필요." }
+];
+const AI_SYS_NOTE = { cls: "sys", emoji: "🗒️", label: "안내", time: "",
+  text: "클로드(웹 claude.ai)는 아직 로그인 확인 단계예요. 로그인되면 클로드와 나눈 대화도 여기에 쌓여요." };
+function aiMsgNode(m) {
+  const node = el("div", "ai-msg " + (m.cls || "mine"));
+  node.appendChild(el("div", "ai-ava", m.emoji || "💬"));
+  const body = el("div", "ai-body");
+  const head = el("div", "ai-head");
+  head.appendChild(el("span", "ai-who", m.label || "기록"));
+  if (m.time) head.appendChild(el("span", "ai-time", m.time));
+  body.appendChild(head);
+  body.appendChild(el("div", "ai-text", m.text || ""));
+  node.appendChild(body);
+  if (m.id) {
+    const del = el("button", "ai-del", "✕");
+    del.type = "button";
+    del.setAttribute("aria-label", (m.label || "기록") + " 삭제");
+    del.setAttribute("data-id", m.id);
+    node.appendChild(del);
+  }
+  return node;
+}
+function aiLogItems() {
+  const src = me ? aiStore.items : storeLocalLoad(aiStore);
+  const seen = {};
+  const out = [];
+  src.forEach(function (x) {
+    if (!x || !x.id || seen[x.id]) return;
+    seen[x.id] = 1;
+    out.push(x);
+  });
+  return out.sort(function (a, b) { return tsVal(a.createdAt) - tsVal(b.createdAt); });
+}
+function renderAi() {
+  const feed = $("#aiFeed");
+  if (!feed) return;
+  const items = aiLogItems();
+  feed.innerHTML = "";
+  AI_BASE_LOGS.forEach(function (m) { feed.appendChild(aiMsgNode(m)); });
+  feed.appendChild(aiMsgNode(AI_SYS_NOTE));
+  items.forEach(function (it) {
+    const kind = AI_LOG_KINDS[it.kind] ? it.kind : "me";
+    const k = AI_LOG_KINDS[kind];
+    feed.appendChild(aiMsgNode({
+      cls: "mine",
+      emoji: k.emoji,
+      label: k.label + (it.by ? " · " + it.by : ""),
+      time: it.at || "",
+      text: it.text || "",
+      id: it.id
+    }));
+  });
+  const total = AI_BASE_LOGS.length + items.length;
+  const cnt = $("#aiFeedCnt");
+  if (cnt) cnt.textContent = "기록 " + total + "개";
+  const chips = $("#aiChips");
+  if (chips) {
+    chips.innerHTML = "";
+    chips.appendChild(el("span", "chip", "💬 대화 " + total + "개"));
+    const liveTxt = aiStore.live ? "☁️ 실시간 반영 중" : (me ? (aiStore.blocked ? "📱 이 기기에만 저장" : "☁️ 연결 중…") : "📱 이 기기에만 저장");
+    chips.appendChild(el("span", "chip", liveTxt));
+  }
+  const note = $("#aiNote");
+  if (note) {
+    if (!me) note.textContent = "📱 로그인 전에는 이 기기에만 저장돼요. 로그인하면 둘 다 실시간으로 같이 봐요.";
+    else if (aiStore.live) note.textContent = "☁️ 로그인한 계정에 저장되고 있어요. 새 기록은 다른 기기 화면에도 바로 나타나요.";
+    else if (aiStore.blocked) note.textContent = "📱 지금은 이 기기에만 저장되고 있어요. 서버 저장 설정이 열리면 자동으로 같이 저장돼요.";
+    else note.textContent = "☁️ 불러오는 중…";
+  }
+  const brief = $("#aiBrief");
+  if (brief && !brief.textContent) brief.textContent = AI_BRIEF;
+}
+$("#aiAddForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  const ta = $("#aiAddText");
+  const text = ta.value.trim();
+  if (!text) { ta.focus(); return; }
+  ta.value = "";
+  const kind = $("#aiAddKind").value || "me";
+  storeAdd(aiStore, { kind: kind, text: text.slice(0, 600), at: stamp() }, renderAi);
+  toast("AI 대화방에 남겼어요");
+});
+$("#aiFeed").addEventListener("click", function (e) {
+  const btn = e.target.closest ? e.target.closest(".ai-del") : null;
+  if (!btn) return;
+  const id = btn.getAttribute("data-id");
+  if (!id) return;
+  if (!window.confirm("이 기록을 지울까요?")) return;
+  storeRemove(aiStore, id, renderAi);
+  toast("기록을 지웠어요");
+});
+$("#aiBriefCopy").addEventListener("click", async function () {
+  const btn = this;
+  let ok = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(AI_BRIEF);
+      ok = true;
+    }
+  } catch (e) {}
+  if (!ok) {
+    const ta = document.createElement("textarea");
+    ta.value = AI_BRIEF;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  btn.textContent = ok ? "✅ 복사됐어요!" : "브리프를 길게 눌러 전체 선택해 복사해 주세요";
+  btn.classList.toggle("done", ok);
+  setTimeout(function () { btn.textContent = "📋 브리프 전체 복사"; btn.classList.remove("done"); }, 1800);
+});
+
 /* ───────── 새 방 저장고 시작·정리 ───────── */
 function startNewRooms() {
   storeStart(annivStore, renderAnniv);
   storeStart(wishStore, renderWish);
   storeStart(couponStore, renderCoupon);
+  storeStart(aiStore, renderAi);
 }
 function stopNewRooms() {
   storeStop(annivStore);
   storeStop(wishStore);
   storeStop(couponStore);
+  storeStop(aiStore);
   couponPickId = "";
   renderAnniv();
   renderWish();
   renderCoupon();
+  renderAi();
 }
 renderAnniv();
 renderWish();
 renderCoupon();
+renderAi();
 
 /* ───────── 로그인 상태에 따라 ───────── */
 onAuthStateChanged(auth, async (user) => {
