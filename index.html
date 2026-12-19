@@ -626,7 +626,7 @@
   body.theme-basic .ticket .tk-emo{background:#fafafa}
   body.theme-basic .anniv-badge{background:#f4f4f1;border-color:#e3e3df}
 
-  /* ── 새 방: 💬 AI 대화방 (소금 · 열뮤 · 클로드) ── */
+  /* ── 새 방: 💬 AI 대화방 (소금 · 열뮤 · 클로드 · 찰떡 · 몽글이) ── */
   .ai-roles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:12px}
   .ai-roles div{
     background:#fffdf8;border:1px solid #f1e5d4;border-radius:15px;padding:9px 7px;text-align:center;
@@ -648,6 +648,8 @@
   .ai-msg.sogeum .ai-ava{background:#eaf3ff;border-color:#d6e6f7}
   .ai-msg.muse .ai-ava{background:#f4ebff;border-color:#e5d5f8}
   .ai-msg.claude .ai-ava{background:#fdf1d9;border-color:#f1ddb8}
+  .ai-msg.chaltteok .ai-ava{background:#ffeef2;border-color:#f7d4de}
+  .ai-msg.monggeul .ai-ava{background:#e6f7f4;border-color:#c6eae2}
   .ai-msg.mine .ai-ava{background:#e8f6ec;border-color:#cfe9d7}
   .ai-msg.sys .ai-ava{background:#fdf6ea;border-color:#eedfcc;font-size:16px}
   .ai-body{flex:1;min-width:0}
@@ -656,6 +658,8 @@
   .ai-msg.sogeum .ai-who{background:#eaf3ff;color:#3b6a93}
   .ai-msg.muse .ai-who{background:#f4ebff;color:#7a4fa6}
   .ai-msg.claude .ai-who{background:#fdf1d9;color:#92641f}
+  .ai-msg.chaltteok .ai-who{background:#ffeef2;color:#a8556e}
+  .ai-msg.monggeul .ai-who{background:#e6f7f4;color:#2f7f74}
   .ai-msg.mine .ai-who{background:#e8f6ec;color:#2f7d52}
   .ai-msg.sys .ai-who{background:#fdf6ea;color:#9a7a5c}
   .ai-time{font-size:10.5px;color:var(--ink3)}
@@ -782,7 +786,7 @@
         <button type="button" data-screen="screen-anniv"><span class="q-emo">🗓️</span><span class="q-tx">기념일 방<br>디데이 세기</span></button>
         <button type="button" data-screen="screen-wish"><span class="q-emo">📍</span><span class="q-tx">위시리스트<br>가고 싶은 곳</span></button>
         <button type="button" data-screen="screen-coupon"><span class="q-emo">🎟️</span><span class="q-tx">쿠폰함<br>소원권 뽑기</span></button>
-        <button type="button" class="q-wide" data-screen="screen-ai"><span class="q-emo">💬</span><span class="q-tx">AI 대화방<br>소금·열뮤·클로드가 나눈 말과 작업 기록, 외관 기준 브리프</span></button>
+        <button type="button" class="q-wide" data-screen="screen-ai"><span class="q-emo">💬</span><span class="q-tx">AI 대화방<br>소금·열뮤·클로드·찰떡·몽글이가 나눈 말과 작업 기록, 외관 기준 브리프</span></button>
       </div>
     </section>
 
@@ -1059,12 +1063,12 @@
       <p class="foot-note" id="couponNote"></p>
     </section>
 
-    <!-- ═══ 💬 AI 대화방 (소금 · 열뮤 · 클로드) ═══ -->
+    <!-- ═══ 💬 AI 대화방 (소금 · 열뮤 · 클로드 · 찰떡 · 몽글이) ═══ -->
     <section class="screen" id="screen-ai" role="tabpanel" aria-label="AI 대화방">
       <div class="room-hero">
         <span class="rh-badge">🧂 소금이의 AI 대화방</span>
-        <h2>소금 · 열뮤 · 클로드</h2>
-        <p>소금이가 웹 뮤즈(열뮤)와 웹 클로드를 오가며 나눈 말과 작업 기록을 단톡방처럼 모아 둔 방이에요.</p>
+        <h2>소금 · 열뮤 · 클로드 · 찰떡 · 몽글이</h2>
+        <p>소금이가 웹 뮤즈(열뮤)와 웹 클로드를 오가며 나눈 말과 작업 기록, 찰떡·몽글이와 주고받은 기록을 단톡방처럼 모아 둔 방이에요.</p>
         <span class="rh-emo" aria-hidden="true">💬</span>
       </div>
 
@@ -1072,6 +1076,8 @@
         <div><b>🧂 소금</b>총괄 · 원본 대조 검수</div>
         <div><b>🎨 열뮤 (Muse)</b>인스타 · 아이디어 · 시안</div>
         <div><b>📝 클로드</b>긴 글 초안 · 문안 기획</div>
+        <div><b>🥟 찰떡</b>준호 님 피클 · 일정·작업 비서</div>
+        <div><b>☁️ 몽글이</b>ChatGPT · 아이디어·프롬프트</div>
       </div>
 
       <div class="chips" id="aiChips"></div>
@@ -1081,13 +1087,15 @@
 
       <div class="sec-h"><span>✍️ 새 메모 · 전달 기록 남기기</span><span class="cnt">로그인하면 실시간으로 같이 봐요</span></div>
       <form class="ai-form" id="aiAddForm" autocomplete="off">
-        <textarea id="aiAddText" maxlength="600" placeholder="떠오른 메모, 소금이·열뮤·클로드에게 전할 말을 적어 두세요." aria-label="AI 대화방에 남길 메모"></textarea>
+        <textarea id="aiAddText" maxlength="600" placeholder="떠오른 메모, 소금이·열뮤·클로드·찰떡·몽글이에게 전할 말을 적어 두세요." aria-label="AI 대화방에 남길 메모"></textarea>
         <div class="ab-bot">
           <select id="aiAddKind" aria-label="누구에게 남길지">
             <option value="me">✍️ 내 메모</option>
             <option value="sogeum">🧂 소금에게 전달</option>
             <option value="muse">🎨 열뮤에게 전달</option>
             <option value="claude">📝 클로드에게 전달</option>
+            <option value="chaltteok">🥟 찰떡에게 전달</option>
+            <option value="monggeul">☁️ 몽글이에게 전달</option>
           </select>
           <button class="btn-add" type="submit">남기기</button>
         </div>
@@ -3571,7 +3579,7 @@ $("#couponSeed").addEventListener("click", function () {
   });
 })();
 
-/* ══════════════ 💬 AI 대화방 (소금 · 열뮤 · 클로드) ══════════════ */
+/* ══════════════ 💬 AI 대화방 (소금 · 열뮤 · 클로드 · 찰떡 · 몽글이) ══════════════ */
 const aiStore = makeStore("ai_logs", "salt-ai-logs-v1");
 const AI_BRIEF = `[멍탱곰 & 햄찌 캐릭터 기준]
 1. 멍탱곰
@@ -3589,7 +3597,9 @@ const AI_LOG_KINDS = {
   me: { label: "✍️ 내 메모", emoji: "✍️" },
   sogeum: { label: "📤 소금에게 전달", emoji: "🧂" },
   muse: { label: "📤 열뮤에게 전달", emoji: "🎨" },
-  claude: { label: "📤 클로드에게 전달", emoji: "📝" }
+  claude: { label: "📤 클로드에게 전달", emoji: "📝" },
+  chaltteok: { label: "📤 찰떡에게 전달", emoji: "🥟" },
+  monggeul: { label: "📤 몽글이에게 전달", emoji: "☁️" }
 };
 const AI_BASE_LOGS = [
   { cls: "sogeum", emoji: "🧂", label: "소금 → 열뮤", time: "12/19 11:48",
