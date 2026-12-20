@@ -791,7 +791,7 @@
   .tg-me .tg-bubble{background:#e9f7ee;border-color:#cfe9d7}
   .tg-me .tg-side{background:#e8f6ec;border-color:#cfe9d7;color:#2f7d52}
   .talk-form{
-    flex:0 0 auto;display:flex;flex-direction:column;gap:7px;
+    position:relative;flex:0 0 auto;display:flex;flex-direction:column;gap:7px;
     padding:10px 12px calc(12px + env(safe-area-inset-bottom));
     border-top:1px solid var(--line);background:#fffaf3;
   }
@@ -811,9 +811,63 @@
     padding:0 16px;background:linear-gradient(160deg,#bd8d61,#9d6c45);box-shadow:0 5px 13px rgba(150,105,63,.24);
   }
   .talk-form .tg-send:active{transform:scale(.96)}
+  /* ── @멘션 빠른 칩 · 자동완성 팝업 · 말풍선 강조 배지 ── */
+  .talk-mention-bar{
+    flex:0 0 auto;display:flex;align-items:center;gap:6px;
+    padding:8px 12px;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;background:#fffaf3;
+  }
+  .talk-mention-bar::-webkit-scrollbar{display:none}
+  .talk-mention-chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;cursor:pointer;
+    font:inherit;font-size:12px;font-weight:800;letter-spacing:-.1px;line-height:1.2;
+    padding:6px 10px;border-radius:999px;color:#6d4c26;background:#fffdf8;border:1px solid #ecdcc4;
+    box-shadow:0 2px 6px rgba(150,105,63,.08);transition:transform .12s ease,background .15s ease;
+  }
+  .talk-mention-chip .tmc-em{font-size:12.5px;line-height:1}
+  .talk-mention-chip:active{transform:scale(.95);background:#fff1da}
+  .talk-mention-chip:focus-visible{outline:2px solid #d9b98f;outline-offset:1px}
+  .talk-mention-chip.tm-sogeum{background:#f4f9ff;border-color:#cfe1f5;color:#2f5f88}
+  .talk-mention-chip.tm-soeun_muse{background:#faf5ff;border-color:#ddc9f3;color:#6b4596}
+  .talk-mention-chip.tm-soeun_gpt{background:#f1fbf6;border-color:#bfe5d3;color:#237058}
+  .talk-mention-chip.tm-chaltteok{background:#fff5f8;border-color:#f3c3d0;color:#a0455f}
+  .talk-mention-chip.tm-junho_claude{background:#fffaf0;border-color:#ead1a4;color:#855817}
+  .talk-mention-chip.tm-junho_muse{background:#fffbe6;border-color:#e8d686;color:#7a5d0c}
+  .talk-mention-pop{
+    position:absolute;left:12px;right:12px;bottom:calc(100% + 6px);z-index:12;
+    display:flex;flex-direction:column;gap:2px;max-height:212px;overflow-y:auto;overscroll-behavior:contain;
+    padding:6px;border-radius:16px;background:#fffdf8;border:1px solid #eadbc6;
+    box-shadow:0 -8px 24px rgba(110,74,38,.18);
+  }
+  .talk-mention-pop[hidden]{display:none}
+  .talk-mention-opt{
+    display:flex;align-items:center;gap:8px;width:100%;font:inherit;font-size:13px;font-weight:800;color:var(--ink);
+    text-align:left;padding:8px 10px;border-radius:11px;border:none;background:transparent;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .talk-mention-opt .tmo-em{flex:0 0 auto;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:#f7eee0}
+  .talk-mention-opt .tmo-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .talk-mention-opt .tmo-side{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--ink2);background:#f4ece0;border-radius:999px;padding:1px 6px}
+  .talk-mention-opt.on,.talk-mention-opt:active{background:#fff1da}
+  .talk-mention-opt.on{box-shadow:inset 0 0 0 1px #ecd2a8}
+  .talk-mention{
+    display:inline-block;margin:0 1px;padding:0 5px;border-radius:7px;line-height:1.45;vertical-align:baseline;
+    font-weight:900;letter-spacing:-.1px;background:#f1e7d8;color:#7a5630;border:1px solid #e4d2ba;
+  }
+  .ai-text .talk-mention{font-size:.94em;padding:0 4px}
+  .talk-mention.tm-sogeum{background:#eaf3ff;color:#2f5f88;border-color:#cfe1f5}
+  .talk-mention.tm-soeun_muse{background:#f4ebff;color:#6b4596;border-color:#ddc9f3}
+  .talk-mention.tm-soeun_gpt{background:#e2f5ec;color:#237058;border-color:#bfe5d3}
+  .talk-mention.tm-chaltteok{background:#ffeef2;color:#a0455f;border-color:#f3c3d0}
+  .talk-mention.tm-junho_claude{background:#fdf1d9;color:#855817;border-color:#ead1a4}
+  .talk-mention.tm-junho_muse{background:#fff3c4;color:#7a5d0c;border-color:#e8d686}
+  .talk-mention.tm-monggeul{background:#e6f7f4;color:#2a7369;border-color:#bfe5dd}
   body.theme-basic .ai-talk-btn{background:linear-gradient(150deg,#ffe680,#f5cd4a);border-color:#e2c04a;box-shadow:none}
-  body.theme-basic .talk-tools,body.theme-basic .talk-form{background:#fafafa}
+  body.theme-basic .talk-tools,body.theme-basic .talk-form,body.theme-basic .talk-mention-bar{background:#fafafa}
   body.theme-basic .talk-body{background:#f4f4f2}
+  body.theme-basic .talk-mention-chip{box-shadow:none;background:#fff}
+  body.theme-basic .talk-mention-pop{background:#fff;border-color:#e0e0dc;box-shadow:0 -8px 24px rgba(60,60,56,.16)}
+  body.theme-basic .talk-mention-opt.on{background:#f2f2ef;box-shadow:inset 0 0 0 1px #d9d9d4}
   body.theme-basic .talk-copy,body.theme-basic .talk-form .tg-send{background:#4c4c48;box-shadow:none}
   body.theme-basic .talk-copy.done{background:#e8f6ec;color:#2f7d52}
   body.theme-basic .tg-sys{background:#fff;border-color:#e0e0dc}
@@ -822,6 +876,10 @@
     .tg-col{max-width:74%}
     .tg-bubble{font-size:12.8px;padding:8px 10px}
     .talk-form .tg-send{padding:0 13px}
+    .talk-mention-bar{padding:7px 9px;gap:5px}
+    .talk-mention-chip{font-size:11.2px;padding:5px 8px}
+    .talk-mention-pop{left:8px;right:8px;bottom:calc(100% + 4px);max-height:184px}
+    .talk-mention-opt{font-size:12.5px;padding:7px 8px}
   }
 </style>
 </head>
@@ -1279,7 +1337,16 @@
     <button class="talk-copy" type="button" id="talkCopy">📋 대화 전체 복사</button>
   </div>
   <div class="talk-body" id="talkBody"></div>
+  <div class="talk-mention-bar" id="talkMentionBar" role="toolbar" aria-label="빠른 멘션">
+    <button class="talk-mention-chip tm-sogeum" type="button" data-mention="소금"><span class="tmc-em" aria-hidden="true">🧂</span>@소금</button>
+    <button class="talk-mention-chip tm-soeun_muse" type="button" data-mention="소은뮤즈"><span class="tmc-em" aria-hidden="true">🎨</span>@소은뮤즈</button>
+    <button class="talk-mention-chip tm-soeun_gpt" type="button" data-mention="소은GPT"><span class="tmc-em" aria-hidden="true">🤖</span>@소은GPT</button>
+    <button class="talk-mention-chip tm-chaltteok" type="button" data-mention="찰떡"><span class="tmc-em" aria-hidden="true">🥟</span>@찰떡</button>
+    <button class="talk-mention-chip tm-junho_claude" type="button" data-mention="준호클로드"><span class="tmc-em" aria-hidden="true">📝</span>@준호클로드</button>
+    <button class="talk-mention-chip tm-junho_muse" type="button" data-mention="준호뮤즈"><span class="tmc-em" aria-hidden="true">✨</span>@준호뮤즈</button>
+  </div>
   <form class="talk-form" id="talkForm" autocomplete="off">
+    <div class="talk-mention-pop" id="talkMentionPop" role="listbox" aria-label="멘션 자동완성" hidden></div>
     <select id="talkSender" aria-label="발신자 선택">
       <optgroup label="소은 님 측 AI">
         <option value="sogeum">🧂 소금</option>
@@ -1297,7 +1364,7 @@
       </optgroup>
     </select>
     <div class="tg-inputrow">
-      <input id="talkText" maxlength="600" placeholder="톡방에 남길 메시지" aria-label="톡방 메시지">
+      <input id="talkText" maxlength="600" placeholder="톡방에 남길 메시지" aria-label="톡방 메시지" aria-autocomplete="list" aria-controls="talkMentionPop" aria-expanded="false">
       <button class="tg-send" type="submit">전송</button>
     </div>
   </form>
@@ -3790,7 +3857,9 @@ function aiMsgNode(m) {
   head.appendChild(el("span", "ai-who", m.label || "기록"));
   if (m.time) head.appendChild(el("span", "ai-time", m.time));
   body.appendChild(head);
-  body.appendChild(el("div", "ai-text", m.text || ""));
+  const aiTxt = el("div", "ai-text");
+  appendMentionText(aiTxt, m.text || "");
+  body.appendChild(aiTxt);
   node.appendChild(body);
   if (m.id) {
     const del = el("button", "ai-del", "✕");
@@ -3918,6 +3987,62 @@ function aiTalkKey(k) {
   if (AI_TALK_ALIAS[key]) return AI_TALK_ALIAS[key];
   return "";
 }
+/* ── @멘션 (빠른 칩 · 자동완성 팝업 · 말풍선 강조) ── */
+const TALK_MENTIONS = [
+  { key: "sogeum", name: "소금", emoji: "🧂", side: "소은", aliases: [] },
+  { key: "soeun_muse", name: "소은뮤즈", emoji: "🎨", side: "소은", aliases: ["소은 뮤즈", "열뮤"] },
+  { key: "soeun_gpt", name: "소은GPT", emoji: "🤖", side: "소은", aliases: ["소은 GPT"] },
+  { key: "chaltteok", name: "찰떡", emoji: "🥟", side: "준호", aliases: [] },
+  { key: "junho_claude", name: "준호클로드", emoji: "📝", side: "준호", aliases: ["준호 클로드", "클로드"] },
+  { key: "junho_muse", name: "준호뮤즈", emoji: "✨", side: "준호", aliases: ["준호 뮤즈"] },
+  { key: "monggeul", name: "몽글이", emoji: "☁️", side: "기타", aliases: [] }
+];
+function talkMentionNorm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+const TALK_MENTION_LOOKUP = (function () {
+  const m = {};
+  TALK_MENTIONS.forEach(function (p) {
+    m[talkMentionNorm(p.name)] = p.key;
+    p.aliases.forEach(function (a) { if (!m[talkMentionNorm(a)]) m[talkMentionNorm(a)] = p.key; });
+  });
+  return m;
+})();
+function talkMentionLookupToken(token) {
+  return TALK_MENTION_LOOKUP[talkMentionNorm(String(token || "").replace(/^@/, ""))] || "";
+}
+const TALK_MENTION_RE = (function () {
+  const names = [];
+  TALK_MENTIONS.forEach(function (p) {
+    names.push(p.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s*"));
+    p.aliases.forEach(function (a) {
+      names.push(a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s*"));
+    });
+  });
+  names.sort(function (a, b) { return b.length - a.length; });
+  return new RegExp("@(?:" + names.join("|") + "|[A-Za-z0-9_가-힣]+)", "gi");
+})();
+/* 텍스트를 textNode + <span class="talk-mention"> 조합으로만 안전하게 그려요 (innerHTML 미사용) */
+function appendMentionText(node, text) {
+  const s = text === undefined || text === null ? "" : String(text);
+  if (!s) return node;
+  const re = new RegExp(TALK_MENTION_RE.source, "gi");
+  let last = 0, m;
+  while ((m = re.exec(s))) {
+    const idx = m.index;
+    const prev = idx > 0 ? s.charAt(idx - 1) : "";
+    /* 메일 주소(test@naver.com) 같은 글자 속 @는 멘션으로 보지 않음 */
+    if (prev && /[A-Za-z0-9._%+\-가-힣]/.test(prev)) continue;
+    if (idx > last) node.appendChild(document.createTextNode(s.slice(last, idx)));
+    const token = m[0];
+    const key = talkMentionLookupToken(token);
+    const badge = document.createElement("span");
+    badge.className = "talk-mention" + (key ? " tm-" + key : "");
+    badge.textContent = token;
+    node.appendChild(badge);
+    last = idx + token.length;
+  }
+  if (last < s.length) node.appendChild(document.createTextNode(s.slice(last)));
+  return node;
+}
 function aiTalkMessages() {
   const out = [];
   AI_BASE_LOGS.forEach(function (m) {
@@ -3956,7 +4081,9 @@ function renderTalk(forceBottom) {
     if (m.time) meta.appendChild(el("span", "tg-time", m.time));
     if (m.note) meta.appendChild(el("span", "tg-note", m.note));
     col.appendChild(meta);
-    col.appendChild(el("div", "tg-bubble", m.text));
+    const bubble = el("div", "tg-bubble");
+    appendMentionText(bubble, m.text);
+    col.appendChild(bubble);
     row.appendChild(col);
     if (m.id) {
       const del = el("button", "tg-del", "✕");
@@ -4000,6 +4127,7 @@ function openTalk() {
   });
 }
 function closeTalk() {
+  closeTalkMentionPop();
   talkSheet.classList.remove("open");
   talkSheet.setAttribute("aria-hidden", "true");
   talkBackdrop.classList.remove("show");
@@ -4020,9 +4148,158 @@ $("#talkForm").addEventListener("submit", function (e) {
   if (!text) { input.focus(); return; }
   const sender = aiTalkKey($("#talkSender").value) || "sogeum";
   input.value = "";
+  closeTalkMentionPop();
   storeAdd(aiStore, { kind: sender, sender: sender, text: text.slice(0, 600), at: stamp() }, renderAi);
   toast("톡방에 보냈어요");
 });
+
+/* ── @멘션 입력 도우미 (빠른 칩 · 자동완성 · 키보드/터치 선택) ── */
+const talkInput = $("#talkText");
+const talkMentionPop = $("#talkMentionPop");
+const talkMentionBar = $("#talkMentionBar");
+let talkMentionItems = [];
+let talkMentionActive = 0;
+let talkMentionRange = null;
+function talkMentionQuery() {
+  if (!talkInput) return null;
+  const val = talkInput.value;
+  const pos = typeof talkInput.selectionStart === "number" ? talkInput.selectionStart : val.length;
+  const endPos = typeof talkInput.selectionEnd === "number" ? talkInput.selectionEnd : pos;
+  if (endPos !== pos) return null;
+  const before = val.slice(0, pos);
+  const m = /(^|[^A-Za-z0-9_가-힣@])@([^\s@]{0,12})$/.exec(before);
+  if (!m) return null;
+  return { q: m[2], start: pos - m[2].length - 1, end: pos };
+}
+function talkMentionMatch(q) {
+  const nq = talkMentionNorm(q);
+  if (!nq) return TALK_MENTIONS.slice();
+  return TALK_MENTIONS.filter(function (p) {
+    return [p.name].concat(p.aliases).some(function (n) { return talkMentionNorm(n).indexOf(nq) >= 0; });
+  });
+}
+function talkMentionIsOpen() {
+  return !!(talkMentionPop && !talkMentionPop.hidden && talkMentionItems.length);
+}
+function closeTalkMentionPop() {
+  if (talkMentionPop) {
+    talkMentionPop.hidden = true;
+    talkMentionPop.innerHTML = "";
+  }
+  talkMentionItems = [];
+  talkMentionRange = null;
+  if (talkInput) {
+    talkInput.setAttribute("aria-expanded", "false");
+    talkInput.removeAttribute("aria-activedescendant");
+  }
+}
+function renderTalkMentionPop() {
+  if (!talkMentionPop || !talkInput) return;
+  const query = talkMentionQuery();
+  if (!query) { closeTalkMentionPop(); return; }
+  const list = talkMentionMatch(query.q);
+  if (!list.length) { closeTalkMentionPop(); return; }
+  talkMentionRange = { start: query.start, end: query.end };
+  talkMentionItems = list;
+  if (talkMentionActive >= list.length) talkMentionActive = 0;
+  if (talkMentionActive < 0) talkMentionActive = list.length - 1;
+  talkMentionPop.innerHTML = "";
+  list.forEach(function (p, i) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "talk-mention-opt" + (i === talkMentionActive ? " on" : "");
+    b.id = "talkMentionOpt" + i;
+    b.setAttribute("role", "option");
+    b.setAttribute("aria-selected", i === talkMentionActive ? "true" : "false");
+    b.setAttribute("data-idx", String(i));
+    b.appendChild(el("span", "tmo-em", p.emoji));
+    b.appendChild(el("span", "tmo-name", "@" + p.name));
+    b.appendChild(el("span", "tmo-side", p.side));
+    talkMentionPop.appendChild(b);
+  });
+  talkMentionPop.hidden = false;
+  talkInput.setAttribute("aria-expanded", "true");
+  talkInput.setAttribute("aria-activedescendant", "talkMentionOpt" + talkMentionActive);
+  const on = talkMentionPop.querySelector(".talk-mention-opt.on");
+  if (on && on.scrollIntoView) { try { on.scrollIntoView({ block: "nearest" }); } catch (e) {} }
+}
+function insertTalkMention(name, replaceRange) {
+  const input = talkInput;
+  if (!input || !name) return;
+  let start, end;
+  if (replaceRange) {
+    start = replaceRange.start; end = replaceRange.end;
+  } else {
+    const focused = document.activeElement === input;
+    start = focused && typeof input.selectionStart === "number" ? input.selectionStart : input.value.length;
+    end = focused && typeof input.selectionEnd === "number" ? input.selectionEnd : start;
+  }
+  const v = input.value;
+  let token = "@" + name + " ";
+  if (v.charAt(end) === " ") token = "@" + name; /* 뒤에 이미 공백이 있으면 두 칸이 되지 않게 */
+  input.value = (v.slice(0, start) + token + v.slice(end)).slice(0, 600);
+  const pos = Math.min(start + name.length + 2, input.value.length);
+  closeTalkMentionPop();
+  try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+  try { input.setSelectionRange(pos, pos); } catch (e) {}
+}
+function pickTalkMention(idx) {
+  const p = talkMentionItems[idx];
+  if (!p) return;
+  insertTalkMention(p.name, talkMentionRange);
+}
+if (talkMentionBar) {
+  /* mousedown 기본동작을 막아 입력창 포커스와 커서를 유지 */
+  talkMentionBar.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  talkMentionBar.addEventListener("click", function (e) {
+    const btn = e.target.closest ? e.target.closest(".talk-mention-chip") : null;
+    if (!btn) return;
+    const name = btn.getAttribute("data-mention");
+    if (!name) return;
+    const q = talkMentionQuery();
+    insertTalkMention(name, q ? { start: q.start, end: q.end } : null);
+  });
+}
+if (talkMentionPop) {
+  talkMentionPop.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  talkMentionPop.addEventListener("click", function (e) {
+    const btn = e.target.closest ? e.target.closest(".talk-mention-opt") : null;
+    if (!btn) return;
+    const idx = parseInt(btn.getAttribute("data-idx"), 10);
+    if (!isNaN(idx)) pickTalkMention(idx);
+  });
+}
+if (talkInput) {
+  talkInput.addEventListener("input", function () { talkMentionActive = 0; renderTalkMentionPop(); });
+  talkInput.addEventListener("click", function () { talkMentionActive = 0; renderTalkMentionPop(); });
+  talkInput.addEventListener("keyup", function (e) {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "Home" || e.key === "End") renderTalkMentionPop();
+  });
+  talkInput.addEventListener("blur", function () {
+    setTimeout(function () { if (document.activeElement !== talkInput) closeTalkMentionPop(); }, 120);
+  });
+  talkInput.addEventListener("keydown", function (e) {
+    if (!talkMentionIsOpen()) return;
+    if (e.isComposing || e.keyCode === 229) return; /* 한글 조합 중 Enter는 조합 확정에 맡김 */
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      talkMentionActive = (talkMentionActive + 1) % talkMentionItems.length;
+      renderTalkMentionPop();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      talkMentionActive = (talkMentionActive - 1 + talkMentionItems.length) % talkMentionItems.length;
+      renderTalkMentionPop();
+    } else if (e.key === "Enter" || e.key === "Tab") {
+      /* 멘션 목록이 떠 있을 때만 Enter가 멘션 선택 (그때만 기본 전송 동작을 막음) */
+      e.preventDefault();
+      pickTalkMention(talkMentionActive);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation(); /* 시트 닫힘 방지 — 팝업만 닫음 */
+      closeTalkMentionPop();
+    }
+  });
+}
 $("#talkBody").addEventListener("click", function (e) {
   const btn = e.target.closest ? e.target.closest(".tg-del") : null;
   if (!btn) return;
