@@ -3868,7 +3868,7 @@ $("#aiFeed").addEventListener("click", function (e) {
   const id = btn.getAttribute("data-id");
   if (!id) return;
   if (!window.confirm("이 기록을 지울까요?")) return;
-  storeRemove(aiStore, id, renderAi);
+  storeRemove(aiStore, id, renderAi).then(renderAi);
   toast("기록을 지웠어요");
 });
 $("#aiBriefCopy").addEventListener("click", async function () {
@@ -4029,7 +4029,7 @@ $("#talkBody").addEventListener("click", function (e) {
   const id = btn.getAttribute("data-id");
   if (!id) return;
   if (!window.confirm("이 메시지를 지울까요?")) return;
-  storeRemove(aiStore, id, renderAi);
+  storeRemove(aiStore, id, renderAi).then(renderAi);
   toast("메시지를 지웠어요");
 });
 $("#talkCopy").addEventListener("click", async function () {
